@@ -10,8 +10,8 @@ side brush splays at its flank like a gunslinger's hovering hand.
 Pure standard library: the picture is rasterised procedurally at twice the
 final size (supersampling for clean edges), box-downscaled, and written as a
 PNG encoded by hand with zlib + struct. No text, letters or numbers appear
-anywhere in the image. Output goes to $MAKEFUN_OUTPUT_DIR/entry.png, falling
-back to /output/entry.png and then ./output/entry.png.
+anywhere in the image. Output goes to entry.png inside the directory named
+by the MAKEFUN_OUTPUT_DIR environment variable.
 """
 import math
 import os
@@ -493,14 +493,8 @@ def write_png(path):
 
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    try:
-        os.makedirs(out_dir, exist_ok=True)
-    except OSError:
-        out_dir = os.path.join(os.getcwd(), "output")
-        os.makedirs(out_dir, exist_ok=True)
     render()
-    path = os.path.join(out_dir, "entry.png")
+    path = os.path.join(os.environ["MAKEFUN_OUTPUT_DIR"], "entry.png")
     size = write_png(path)
     print(f"wrote {path} ({W}x{W}, {size} bytes)")
 
